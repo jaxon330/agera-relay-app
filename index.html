@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay reconciliation · Agera Cargo</title>
+  <script type="module" crossorigin src="./assets/index-DhoCeVZd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYAleeay.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">A</span><strong>Agera Cargo</strong></div>
+    <nav aria-label="Workspace">
+      <button data-page="workspace" aria-current="page">Reconcile</button>
+      <button data-page="facilities">Facilities</button>
+      <button data-page="history">History</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <section class="intro">
+      <h1>Relay reconciliation</h1>
+      <p>Compare Trips with your Amazon Relay invoice and export driver statements.</p>
+    </section>
+    <form id="upload" class="panel">
+      <div class="file-grid">
+        <label>Primary Trips export <span>CSV</span><input id="trips" type="file" accept=".csv,text/csv" required></label>
+        <label>Payment invoice <span>XLSX</span><input id="invoice" type="file" accept=".xlsx" required></label>
+      </div>
+      <label class="supplemental">Extra Trips exports <span>Optional · CSV</span><input id="supplemental-trips" type="file" accept=".csv,text/csv" multiple aria-describedby="supplemental-help"></label>
+      <p id="supplemental-help"><small>Use the primary export for the week being reconciled. Add neighboring weeks to find loads already on this invoice.</small></p>
+      <div class="actions"><button class="primary" id="compare">Compare files</button><button type="button" id="cancel" hidden>Cancel</button><small>Files are processed in this browser.</small></div>
+      <label id="sheet-choice" hidden>Invoice sheet <select id="invoice-sheet"></select></label>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </form>
+    <section id="results" hidden>
+      <div class="result-head">
+        <h2>Reconciliation results</h2>
+        <div class="actions"><button id="reset">New report</button><button id="save">Save report</button><button id="download" class="primary">Download Excel</button></div>
+      </div>
+      <div id="metrics"></div>
+      <div class="panel output">
+        <nav aria-label="Report views" id="tabs">
+          <button data-tab="statements" aria-pressed="true">Statements</button>
+          <button data-tab="all" aria-pressed="false">All loads</button>
+          <button data-tab="review" aria-pressed="false">Review</button>
+        </nav>
+        <div id="view"></div>
+      </div>
+    </section>
+  </main>
+  <main id="facilities" hidden>
+    <section class="intro"><h1>Facility directory</h1><p>Trips are matched automatically by facility code. The directory shows street addresses where the source provides them.</p></section>
+    <div class="panel">
+      <p><a href="https://zonprep.com/resources/free-tools/amazon-fulfillment-centers-locations/" target="_blank" rel="noopener noreferrer">ZonPrep</a> · <span id="facility-source-status" role="status">Loading facility records…</span></p>
+      <label>Search directory<input id="facility-search" type="search" placeholder="Code, city, or address"></label>
+      <p id="directory-count" role="status"></p>
+      <div id="directory"></div>
+    </div>
+  </main>
+  <main id="history" hidden>
+    <section class="intro"><h1>Saved reports</h1><p>Reports are saved in this browser. Clearing browser data may remove them.</p></section>
+    <div class="panel" id="saved-reports"></div>
+  </main>
+</body>
+</html>
