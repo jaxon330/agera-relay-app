@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay Trip Reconciler</title>
-  <script type="module" crossorigin src="./assets/index-zdzpAa9P.js"></script>
+  <script type="module" crossorigin src="./assets/index-vEePEsG6.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Bv08zf90.css">
 </head>
 <body>
@@ -53,7 +53,7 @@
   <main id="facilities" hidden>
     <section class="intro"><h1>Facility directory</h1><p>Trips are matched automatically by facility code. The directory shows street addresses where the source provides them.</p></section>
     <details class="panel facility-editor">
-      <summary>Add or update a facility</summary>
+      <summary id="facility-editor-title">Add or update a facility</summary>
       <p id="facility-editor-help">Use the exact code from Trips. Saved addresses apply to reports in this browser.</p>
       <form id="facility-form">
         <div class="file-grid">
@@ -69,7 +69,7 @@
       </form>
     </details>
     <div class="panel">
-      <p><a href="https://zonprep.com/resources/free-tools/amazon-fulfillment-centers-locations/" target="_blank" rel="noopener noreferrer">ZonPrep</a> · <span id="facility-source-status" role="status">Loading facility records…</span></p>
+      <p><span id="facility-private-source"><a href="https://zonprep.com/resources/free-tools/amazon-fulfillment-centers-locations/" target="_blank" rel="noopener noreferrer">ZonPrep</a> · </span><span id="facility-source-status" role="status">Loading facility records…</span></p>
       <form class="actions" id="shared-directory-form">
         <label>SheetDB bearer token<input id="sheetdb-token" type="password" required autocomplete="off"></label>
         <button id="connect-directory" type="submit" class="primary">Connect SheetDB</button>
@@ -78,7 +78,7 @@
         <button id="refresh-directory" type="button" hidden>Refresh directory</button>
         <button id="disconnect-directory" type="button" hidden>Disconnect</button>
       </div>
-      <p><small>The token is kept in this tab’s session. Enter it only on this app.</small></p>
+      <p id="directory-token-help"><small>The token is kept in this tab’s session. Enter it only on this app.</small></p>
       <label>Search directory<input id="facility-search" type="search" placeholder="Code, city, or address"></label>
       <p id="directory-count" role="status"></p>
       <div id="directory"></div>
