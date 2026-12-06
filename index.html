@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay reconciliation · Agera Cargo</title>
-  <script type="module" crossorigin src="./assets/index-Bn-KEugE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CaH9Jc4Y.css">
+  <script type="module" crossorigin src="./assets/index-FX-eNmuC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bv08zf90.css">
 </head>
 <body>
   <header>
@@ -54,7 +54,7 @@
     <section class="intro"><h1>Facility directory</h1><p>Trips are matched automatically by facility code. The directory shows street addresses where the source provides them.</p></section>
     <details class="panel facility-editor">
       <summary>Add or update a facility</summary>
-      <p>Use the exact code from Trips. Saved addresses apply to reports in this browser.</p>
+      <p id="facility-editor-help">Use the exact code from Trips. Saved addresses apply to reports in this browser.</p>
       <form id="facility-form">
         <div class="file-grid">
           <label>Facility code<input name="code" required maxlength="30" placeholder="e.g. HOU5" autocapitalize="characters"></label>
@@ -62,14 +62,23 @@
           <label>City<input name="city" required maxlength="100"></label>
           <label>State / province<input name="region" required maxlength="40" placeholder="e.g. TX"></label>
           <label>ZIP / postal code<input name="postalCode" required maxlength="20"></label>
-          <label>Country<input name="country" required maxlength="70" value="United States"></label>
+          <label>Country<select name="country" required><option>United States</option><option>Canada</option><option>Mexico</option></select></label>
         </div>
-        <button class="primary">Save facility</button>
+        <button class="primary" id="save-facility">Save facility</button>
         <p id="facility-save-status" role="status"></p>
       </form>
     </details>
     <div class="panel">
       <p><a href="https://zonprep.com/resources/free-tools/amazon-fulfillment-centers-locations/" target="_blank" rel="noopener noreferrer">ZonPrep</a> · <span id="facility-source-status" role="status">Loading facility records…</span></p>
+      <form class="actions" id="shared-directory-form">
+        <label>SheetDB bearer token<input id="sheetdb-token" type="password" required autocomplete="off"></label>
+        <button id="connect-directory" type="submit" class="primary">Connect SheetDB</button>
+      </form>
+      <div class="actions" id="shared-directory-controls">
+        <button id="refresh-directory" type="button" hidden>Refresh directory</button>
+        <button id="disconnect-directory" type="button" hidden>Disconnect</button>
+      </div>
+      <p><small>The token is kept in this tab’s session. Enter it only on this app.</small></p>
       <label>Search directory<input id="facility-search" type="search" placeholder="Code, city, or address"></label>
       <p id="directory-count" role="status"></p>
       <div id="directory"></div>
