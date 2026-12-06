@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay reconciliation · Agera Cargo</title>
-  <script type="module" crossorigin src="./assets/index-ByvjKmJ9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xeq2vkU-.css">
+  <script type="module" crossorigin src="./assets/index-CTr928re.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CaH9Jc4Y.css">
 </head>
 <body>
   <header>
@@ -28,6 +28,8 @@
       </div>
       <label class="supplemental">Extra Trips exports <span>Optional · CSV</span><input id="supplemental-trips" type="file" accept=".csv,text/csv" multiple aria-describedby="supplemental-help"></label>
       <p id="supplemental-help"><small>Use the primary export for the week being reconciled. Add neighboring weeks to find loads already on this invoice.</small></p>
+      <label class="supplemental">Trip IDs or Load IDs <span>Optional</span><textarea id="report-ids" rows="3" placeholder="T-123ABC or 123VRID" aria-describedby="report-ids-help"></textarea></label>
+      <p id="report-ids-help"><small>Paste IDs separated by lines, spaces, or commas. Trip IDs include all legs. Load IDs include only their own charges. Leave blank for the full report.</small></p>
       <div class="actions"><button class="primary" id="compare">Compare files</button><button type="button" id="cancel" hidden>Cancel</button><small>Files are processed in this browser.</small></div>
       <label id="sheet-choice" hidden>Invoice sheet <select id="invoice-sheet"></select></label>
       <p id="notice" role="status" aria-live="polite"></p>
