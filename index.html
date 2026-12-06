@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay Trip Reconciler</title>
-  <script type="module" crossorigin src="./assets/index-Dl3JiCPG.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bv08zf90.css">
+  <script type="module" crossorigin src="./assets/index-yFT8fbi8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-HMKcrbFx.css">
 </head>
 <body>
   <header>
@@ -67,6 +67,18 @@
         <button class="primary" id="save-facility">Save facility</button>
         <p id="facility-save-status" role="status"></p>
       </form>
+    </details>
+    <details class="panel facility-editor">
+      <summary>Import local facility CSV</summary>
+      <p id="facility-import-help">Use a CSV you have permission to use. Imported addresses fill missing codes in reports and stay in this browser.</p>
+      <form id="facility-import-form" aria-describedby="facility-import-help">
+        <label>Facility CSV<input id="facility-import-file" type="file" accept=".csv,text/csv" required></label>
+        <div class="actions">
+          <button class="primary" id="facility-import-submit">Import CSV</button>
+          <button type="button" id="facility-import-remove" hidden>Remove local import</button>
+        </div>
+      </form>
+      <p id="facility-import-status" role="status"></p>
     </details>
     <div class="panel">
       <p><span id="facility-private-source"><a href="https://zonprep.com/resources/free-tools/amazon-fulfillment-centers-locations/" target="_blank" rel="noopener noreferrer">ZonPrep</a> · </span><span id="facility-source-status" role="status">Loading facility records…</span></p>
