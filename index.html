@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay Trip Reconciler</title>
-  <script type="module" crossorigin src="./assets/index-B_EG1EyL.js"></script>
+  <script type="module" crossorigin src="./assets/index--IMUeNZw.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-HYDUWQJ6.css">
 </head>
 <body>
@@ -61,10 +61,10 @@
       <form id="facility-form">
         <div class="file-grid">
           <label>Facility code<input name="code" required maxlength="30" placeholder="e.g. HOU5" autocapitalize="characters"></label>
-          <label>Street address<input name="address" required maxlength="180"></label>
+          <label>Street address (optional)<input name="address" maxlength="180"></label>
           <label>City<input name="city" required maxlength="100"></label>
           <label>State / province<input name="region" required maxlength="40" placeholder="e.g. TX"></label>
-          <label>ZIP / postal code<input name="postalCode" required maxlength="20"></label>
+          <label>ZIP / postal code (optional)<input name="postalCode" maxlength="20"></label>
           <label>Country<select name="country" required><option>United States</option><option>Canada</option><option>Mexico</option></select></label>
         </div>
         <button class="primary" id="save-facility">Save facility</button>
